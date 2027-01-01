@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "LogiFlow_Fleet_Efficiency"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f90eaaea-6e3c-4df9-a852-7adf68f7200b"
+  }
+}

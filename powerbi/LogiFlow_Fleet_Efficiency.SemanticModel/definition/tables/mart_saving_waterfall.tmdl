@@ -1,0 +1,42 @@
+table mart_saving_waterfall
+	lineageTag: 78f1369f-cd91-4602-a11b-18dcc39564fa
+
+	column step_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 92829365-b356-4f10-90ee-6fdc3709a780
+		summarizeBy: sum
+		sourceColumn: step_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column step_label
+		dataType: string
+		lineageTag: 5cb5591e-06fe-4bf8-957d-2a8c100d50b2
+		summarizeBy: none
+		sourceColumn: step_label
+		sortByColumn: step_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_idr
+		dataType: int64
+		formatString: 0
+		lineageTag: 96ac6cb4-527a-423c-a1d2-5703b7c1d03d
+		summarizeBy: sum
+		sourceColumn: amount_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	partition mart_saving_waterfall = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\PROJECT_DATA_SCIENCE\Project13_logiflow-fleet-efficiency\data\powerbi_export\mart_saving_waterfall.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"step_order", Int64.Type}, {"step_label", type text}, {"amount_idr", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

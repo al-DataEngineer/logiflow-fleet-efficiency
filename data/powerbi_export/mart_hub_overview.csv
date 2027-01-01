@@ -1,0 +1,17 @@
+hub_id,hub_name,region,target_sla_pct,monthly_capacity,total_shipments,monthly_shipments,total_cost_6m_idr,monthly_cost_idr,avg_cost_per_shipment_idr,ecod_idr,sla_rate_pct,damage_rate_pct,total_couriers,active_couriers,reallocate_candidates,active_reallocate_candidates,hub_efficiency_score,hub_actionable_saving_idr,hub_status
+HUB-03,Surabaya,Jawa Timur,95.0,650,2872,478.7,589395200,98232533.0,205221.0,219188.0,93.63,0.56,9,9,0,0,0.8877,0.0,High Efficiency
+HUB-02,Bandung,Jawa Barat,94.0,600,2976,496.0,629328200,104888033.0,211468.0,228930.0,92.37,0.91,9,9,0,0,0.849,0.0,High Efficiency
+HUB-04,Semarang,Jawa Tengah,94.0,550,2722,453.7,567518700,94586450.0,208493.0,227371.0,91.7,0.77,9,7,0,0,0.849,0.0,High Efficiency
+HUB-01,Jakarta Utara,Jabodetabek,95.0,700,2764,460.7,607147300,101191217.0,219663.0,236889.0,92.73,0.87,9,7,0,0,0.8424,0.0,High Efficiency
+HUB-07,Bekasi,Jabodetabek,93.0,600,3025,504.2,638774800,106462467.0,211165.0,232535.0,90.81,0.73,10,9,0,0,0.8342,0.0,High Efficiency
+HUB-09,Sidoarjo,Jawa Timur,92.0,550,3173,528.8,673142200,112190367.0,212147.0,234463.0,90.48,0.95,10,9,1,0,0.8209,0.0,High Efficiency
+HUB-11,Denpasar,Bali & Nusra,92.0,500,2889,481.5,611604000,101934000.0,211701.0,236872.0,89.37,0.97,9,9,1,1,0.8056,179014.0,High Efficiency
+HUB-05,Jakarta Selatan,Jabodetabek,93.0,650,3308,551.3,698201600,116366933.0,211065.0,237403.0,88.91,1.27,10,10,1,1,0.7902,248466.0,High Efficiency
+HUB-08,Yogyakarta,Jawa Tengah,92.0,500,3096,516.0,661911800,110318633.0,213796.0,249402.0,85.72,1.68,10,9,3,3,0.7287,0.0,Normal Operations
+HUB-13,Pekanbaru,Sumatera,90.0,480,2738,456.3,604396700,100732783.0,220744.0,259956.0,84.92,1.5,9,8,2,2,0.713,0.0,Normal Operations
+HUB-06,Tangerang,Jabodetabek,93.0,600,3205,534.2,739705100,123284183.0,230797.0,267042.0,86.43,1.84,10,10,2,2,0.7062,5475886.0,Normal Operations
+HUB-10,Malang,Jawa Timur,92.0,500,3121,520.2,712434800,118739133.0,228271.0,268945.0,84.88,1.41,10,9,3,2,0.7036,0.0,Normal Operations
+HUB-12,Palembang,Sumatera,90.0,500,2895,482.5,665614900,110935817.0,229919.0,282879.0,81.28,2.0,9,9,4,4,0.6319,10838903.0,Normal Operations
+HUB-15,Balikpapan,Kalimantan,90.0,480,2850,475.0,697537800,116256300.0,244750.0,321298.0,76.18,2.35,9,8,6,5,0.5273,16076113.0,Needs Review
+HUB-14,Medan,Sumatera,90.0,550,2641,440.2,728976700,121496117.0,276023.0,357342.0,77.24,2.31,9,7,5,4,0.4945,25343275.0,Needs Review
+HUB-16,Makassar,Sulawesi,90.0,500,2687,447.8,719171900,119861983.0,267649.0,354796.0,75.44,2.57,9,7,6,4,0.4742,11717935.0,Needs Review

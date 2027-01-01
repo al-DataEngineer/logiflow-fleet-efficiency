@@ -1,0 +1,77 @@
+{
+    "name": "LogiFlow Executive Light.json",
+    "dataColors": [
+        "#14B8A6",
+        "#64748B",
+        "#F43F5E",
+        "#F59E0B",
+        "#38BDF8",
+        "#2DD4BF",
+        "#94A3B8",
+        "#FB7185"
+    ],
+    "background": "#131C31",
+    "foreground": "#F1F5F9",
+    "tableAccent": "#14B8A6",
+    "good": "#14B8A6",
+    "neutral": "#F59E0B",
+    "bad": "#F43F5E",
+    "visualStyles": {
+        "*": {
+            "*": {
+                "background": [
+                    {
+                        "color": {
+                            "solid": {
+                                "color": "#131C31"
+                            }
+                        },
+                        "transparency": 0
+                    }
+                ],
+                "border": [
+                    {
+                        "show": true,
+                        "color": {
+                            "solid": {
+                                "color": "#23314D"
+                            }
+                        },
+                        "radius": 10
+                    }
+                ],
+                "dropShadow": [
+                    {
+                        "show": false
+                    }
+                ],
+                "title": [
+                    {
+                        "show": true,
+                        "fontColor": {
+                            "solid": {
+                                "color": "#F1F5F9"
+                            }
+                        },
+                        "fontFamily": "Segoe UI Semibold",
+                        "fontSize": 11
+                    }
+                ]
+            }
+        },
+        "page": {
+            "*": {
+                "background": [
+                    {
+                        "color": {
+                            "solid": {
+                                "color": "#0B1120"
+                            }
+                        },
+                        "transparency": 0
+                    }
+                ]
+            }
+        }
+    }
+}

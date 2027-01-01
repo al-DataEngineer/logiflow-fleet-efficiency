@@ -1,0 +1,320 @@
+table mart_courier_scoring
+	lineageTag: af7a9c36-0161-4a83-acc3-e1ac73e52120
+
+	column courier_id
+		dataType: string
+		lineageTag: 7fba553b-25fb-45a2-9fc2-10c2dcbb3bcf
+		summarizeBy: none
+		sourceColumn: courier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column courier_name
+		dataType: string
+		lineageTag: c9d921f9-eb13-4066-9961-c87781435b40
+		summarizeBy: none
+		sourceColumn: courier_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column hub_id
+		dataType: string
+		lineageTag: 0e2a4d87-c735-4b2b-a089-9a051e24cb25
+		summarizeBy: none
+		sourceColumn: hub_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column hub_name
+		dataType: string
+		lineageTag: 18d2dd40-be42-49ec-965b-bcd99484cd68
+		summarizeBy: none
+		sourceColumn: hub_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: cf5448d6-7c35-46a4-a0a0-1a267df99bf9
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column fleet_type
+		dataType: string
+		lineageTag: 535f3fa5-5000-425f-8076-f23bebf7fe72
+		summarizeBy: none
+		sourceColumn: fleet_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_status
+		dataType: string
+		lineageTag: cb08bb01-65ad-45ba-94e6-5a041023a302
+		summarizeBy: none
+		sourceColumn: contract_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_kontrak_id
+		dataType: string
+		lineageTag: 950e594c-2e2e-4d90-8af1-8ba52424d3ef
+		summarizeBy: none
+		sourceColumn: status_kontrak_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure_days
+		dataType: int64
+		formatString: 0
+		lineageTag: cafe33cf-d3af-404b-b5b1-536309f36afc
+		summarizeBy: sum
+		sourceColumn: tenure_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_shipments
+		dataType: int64
+		formatString: 0
+		lineageTag: 120dd6ac-46e4-4543-ac81-5a0f94753329
+		summarizeBy: sum
+		sourceColumn: total_shipments
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_months
+		dataType: int64
+		formatString: 0
+		lineageTag: 849263b8-8ab5-4f36-81a2-098dd934e136
+		summarizeBy: sum
+		sourceColumn: active_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_shipments
+		dataType: double
+		lineageTag: a87dd2b7-c2cf-4058-a73f-871370e6f358
+		summarizeBy: sum
+		sourceColumn: monthly_shipments
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_cost_idr
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ff57f57-221b-4ad5-b145-8e79d942e661
+		summarizeBy: sum
+		sourceColumn: total_cost_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_cost_idr
+		dataType: int64
+		formatString: 0
+		lineageTag: 241fc3fe-16d7-479f-8146-1ca66ddde189
+		summarizeBy: sum
+		sourceColumn: monthly_cost_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_cost_idr
+		dataType: int64
+		formatString: "Rp"#,0
+		lineageTag: eb4cd3af-0807-4080-aafe-578dd18df955
+		summarizeBy: sum
+		sourceColumn: avg_cost_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column ecod_idr
+		dataType: int64
+		formatString: "Rp"#,0
+		lineageTag: dc9a5a12-460d-4447-be40-d5cf7ebd13da
+		summarizeBy: sum
+		sourceColumn: ecod_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_rate
+		dataType: double
+		lineageTag: 5510b950-1b2e-41af-8b98-8e814ec21e14
+		summarizeBy: sum
+		sourceColumn: sla_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sla_rate_pct
+		dataType: double
+		lineageTag: 900063f7-92fb-4916-bd83-a1301216cdd2
+		summarizeBy: sum
+		sourceColumn: sla_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column damage_free_rate
+		dataType: double
+		lineageTag: 51856702-be76-4d71-b0c7-9ba50513736a
+		summarizeBy: sum
+		sourceColumn: damage_free_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column damage_free_pct
+		dataType: double
+		lineageTag: ee6d0c07-3940-48bb-916a-dd72439c2f39
+		summarizeBy: sum
+		sourceColumn: damage_free_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_delay_hours
+		dataType: double
+		lineageTag: 7d0acf6a-4066-4b0c-ad2d-4c558d861c01
+		summarizeBy: sum
+		sourceColumn: avg_delay_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sla_norm
+		dataType: double
+		lineageTag: 4ebf1659-e04e-45b2-a3c8-9f04c4a7f4d8
+		summarizeBy: sum
+		sourceColumn: sla_norm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_norm
+		dataType: double
+		lineageTag: 4cc42bf1-c05c-4780-a8d8-d3e290ceba9f
+		summarizeBy: sum
+		sourceColumn: cost_norm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column damage_free_norm
+		dataType: double
+		lineageTag: e80b454c-dcf4-4a30-9ffa-5e5ba0365800
+		summarizeBy: sum
+		sourceColumn: damage_free_norm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column final_score
+		dataType: double
+		lineageTag: b6693a63-f715-4de0-85d6-6433562e9c20
+		summarizeBy: sum
+		sourceColumn: final_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column overall_avg_cost_idr
+		dataType: int64
+		formatString: 0
+		lineageTag: 75069254-68eb-451d-b66e-2038006ef1f6
+		summarizeBy: sum
+		sourceColumn: overall_avg_cost_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column performance_tier
+		dataType: string
+		lineageTag: c1683ccd-b838-4972-b260-1d6c27c87466
+		summarizeBy: none
+		sourceColumn: performance_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column reallocation_decision
+		dataType: string
+		lineageTag: 13f775d8-fd44-4240-889a-44390ec40ed3
+		summarizeBy: none
+		sourceColumn: reallocation_decision
+
+		annotation SummarizationSetBy = Automatic
+
+	column hub_benchmark_cost_idr
+		dataType: int64
+		formatString: "Rp"#,0
+		lineageTag: ff8a6537-e537-4c25-a29c-1384d67a879d
+		summarizeBy: sum
+		sourceColumn: hub_benchmark_cost_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column hub_benchmark_sla_rate
+		dataType: double
+		lineageTag: f4406ecb-e430-4608-90cd-122e479f196b
+		summarizeBy: sum
+		sourceColumn: hub_benchmark_sla_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_potential_saving_idr
+		dataType: int64
+		formatString: 0
+		lineageTag: 847d5e66-231c-4fb7-819b-880a5c4eef82
+		summarizeBy: sum
+		sourceColumn: total_potential_saving_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column actionable_saving_idr
+		dataType: int64
+		formatString: "Rp"#,0
+		lineageTag: a5e926e5-279e-460a-a201-23ecaf7f05f0
+		summarizeBy: sum
+		sourceColumn: actionable_saving_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_bin_order = INT(FLOOR(mart_courier_scoring[final_score] * 10, 1))
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b2c3d4e-5f6a-4789-8abc-def012345601
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_bin = SUBSTITUTE(FORMAT(FLOOR(mart_courier_scoring[final_score] * 10, 1) / 10, "0.0") & " - " & FORMAT((FLOOR(mart_courier_scoring[final_score] * 10, 1) + 1) / 10, "0.0"), ",", ".")
+		dataType: string
+		lineageTag: 1b2c3d4e-5f6a-4789-8abc-def012345602
+		summarizeBy: none
+		sortByColumn: score_bin_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition mart_courier_scoring = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\PROJECT_DATA_SCIENCE\Project13_logiflow-fleet-efficiency\data\powerbi_export\mart_courier_scoring.csv"),[Delimiter=",", Columns=32, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"courier_id", type text}, {"courier_name", type text}, {"hub_id", type text}, {"hub_name", type text}, {"region", type text}, {"fleet_type", type text}, {"contract_status", type text}, {"status_kontrak_id", type text}, {"tenure_days", Int64.Type}, {"total_shipments", Int64.Type}, {"active_months", Int64.Type}, {"monthly_shipments", type number}, {"total_cost_idr", Int64.Type}, {"monthly_cost_idr", Int64.Type}, {"avg_cost_idr", Int64.Type}, {"ecod_idr", Int64.Type}, {"sla_rate", type number}, {"sla_rate_pct", type number}, {"damage_free_rate", type number}, {"damage_free_pct", type number}, {"avg_delay_hours", type number}, {"sla_norm", type number}, {"cost_norm", type number}, {"damage_free_norm", type number}, {"final_score", type number}, {"overall_avg_cost_idr", Int64.Type}, {"performance_tier", type text}, {"reallocation_decision", type text}, {"hub_benchmark_cost_idr", Int64.Type}, {"hub_benchmark_sla_rate", type number}, {"total_potential_saving_idr", Int64.Type}, {"actionable_saving_idr", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

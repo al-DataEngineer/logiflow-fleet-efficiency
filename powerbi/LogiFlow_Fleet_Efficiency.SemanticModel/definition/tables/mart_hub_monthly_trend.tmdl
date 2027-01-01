@@ -1,0 +1,125 @@
+table mart_hub_monthly_trend
+	lineageTag: f2a6fa65-52d4-496a-b45c-6178ad6321ae
+
+	column month_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 97ce0bc8-a6f9-42d4-b909-75f6e8fd4e2c
+		summarizeBy: none
+		sourceColumn: month_date
+
+		variation Variation
+			isDefault
+			relationship: 914964ae-b694-42f6-a0e7-0ffb4e67341d
+			defaultHierarchy: LocalDateTable_cce68423-6340-42c1-a0c1-a2d7bf861bce.'Hierarki Tanggal'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5263c4d0-49cf-48df-bc53-045f83a5b27c
+		summarizeBy: none
+		sourceColumn: year_month
+
+		variation Variation
+			isDefault
+			relationship: 482cbcd9-eb2a-4f45-b382-699357f9d69e
+			defaultHierarchy: LocalDateTable_564f6470-7a10-4849-a680-53ba9ff8b420.'Hierarki Tanggal'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column hub_id
+		dataType: string
+		lineageTag: bdc864da-3f3f-4652-ac56-f61778044be5
+		summarizeBy: none
+		sourceColumn: hub_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column hub_name
+		dataType: string
+		lineageTag: 773dc946-df51-41b0-b908-48e9ff0f8e89
+		summarizeBy: none
+		sourceColumn: hub_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 678efb3d-6ed6-47d6-bd4a-f093bdbcb6a3
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column hub_status
+		dataType: string
+		lineageTag: b2b74263-e12d-47d3-8845-92bb57cfa3b9
+		summarizeBy: none
+		sourceColumn: hub_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_shipments
+		dataType: int64
+		formatString: 0
+		lineageTag: b964babb-6fb1-429e-952a-06d857d40d67
+		summarizeBy: sum
+		sourceColumn: monthly_shipments
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_cost_idr
+		dataType: int64
+		formatString: 0
+		lineageTag: 4744d543-7118-4775-8d33-a70de8689b50
+		summarizeBy: sum
+		sourceColumn: monthly_cost_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_cost_idr
+		dataType: int64
+		formatString: 0
+		lineageTag: 893d33e0-a271-4cdb-94ad-26eef777f29a
+		summarizeBy: sum
+		sourceColumn: avg_cost_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column ecod_idr
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f7e4aa0-4ae5-4447-b68d-467d29382c44
+		summarizeBy: sum
+		sourceColumn: ecod_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_rate_pct
+		dataType: double
+		lineageTag: a4fed3f4-99bd-4a3f-844b-e4715569d4f7
+		summarizeBy: sum
+		sourceColumn: sla_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition mart_hub_monthly_trend = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\PROJECT_DATA_SCIENCE\Project13_logiflow-fleet-efficiency\data\powerbi_export\mart_hub_monthly_trend.csv"),[Delimiter=",", Columns=11, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"month_date", type date}, {"year_month", type date}, {"hub_id", type text}, {"hub_name", type text}, {"region", type text}, {"hub_status", type text}, {"monthly_shipments", Int64.Type}, {"monthly_cost_idr", Int64.Type}, {"avg_cost_idr", Int64.Type}, {"ecod_idr", Int64.Type}, {"sla_rate_pct", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

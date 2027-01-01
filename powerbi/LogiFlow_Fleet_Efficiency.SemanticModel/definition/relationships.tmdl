@@ -1,0 +1,18 @@
+relationship 914964ae-b694-42f6-a0e7-0ffb4e67341d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: mart_hub_monthly_trend.month_date
+	toColumn: LocalDateTable_cce68423-6340-42c1-a0c1-a2d7bf861bce.Date
+
+relationship 482cbcd9-eb2a-4f45-b382-699357f9d69e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: mart_hub_monthly_trend.year_month
+	toColumn: LocalDateTable_564f6470-7a10-4849-a680-53ba9ff8b420.Date
+
+relationship AutoDetected_d3dca685-e170-43d0-9155-7b97f4331709
+	fromColumn: mart_courier_scoring.hub_id
+	toColumn: mart_hub_overview.hub_id
+
+relationship AutoDetected_7d150b71-3be3-42c7-ac4f-435b4d1aa709
+	fromColumn: mart_hub_monthly_trend.hub_id
+	toColumn: mart_hub_overview.hub_id
+

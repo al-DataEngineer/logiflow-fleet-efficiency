@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 96,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 288
+          },
+          "nodeIndex": "mart_courier_scoring",
+          "nodeLineageTag": "af7a9c36-0161-4a83-acc3-e1ac73e52120",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 620,
+            "y": 291
+          },
+          "nodeIndex": "mart_hub_monthly_trend",
+          "nodeLineageTag": "f2a6fa65-52d4-496a-b45c-6178ad6321ae",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 309,
+            "y": 0
+          },
+          "nodeIndex": "mart_hub_overview",
+          "nodeLineageTag": "64a37b34-e51a-41e7-a135-b8aaa6a08648",
+          "size": {
+            "height": 298,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 895,
+            "y": 0
+          },
+          "nodeIndex": "mart_saving_waterfall",
+          "nodeLineageTag": "78f1369f-cd91-4602-a11b-18dcc39564fa",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1179,
+            "y": 243.5
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "cc710c9b-56ee-4c87-9b54-5775bc9536ca",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

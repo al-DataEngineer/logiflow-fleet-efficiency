@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogiFlow | Fleet Efficiency &amp; Cost Optimization Control Tower</title>
+  <meta name="description" content="End-to-end BI &amp; Logistics Analytics Case Study analyzing 46,962 shipments across 16 hubs and 150 courier partners using Python, DuckDB, and Power BI PBIP/TMDL." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B1120;
+      --bg-nav: rgba(15, 23, 42, 0.88);
+      --card: #131C31;
+      --card-hover: #17223B;
+      --border: #23314D;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --subtle: #CBD5E1;
+      --teal: #14B8A6;
+      --teal-soft: rgba(20, 184, 166, 0.12);
+      --rose: #F43F5E;
+      --rose-soft: rgba(244, 63, 94, 0.12);
+      --amber: #F59E0B;
+      --cyan: #38BDF8;
+      --cyan-soft: rgba(56, 189, 248, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 10px var(--teal);
+    }
+    .brand span.sub {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--teal);
+      color: #062824;
+    }
+    .btn-primary:hover { background: #2DD4BF; transform: translateY(-1px); }
+    .btn-outline {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: var(--card-hover); border-color: #334155; }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 40px;
+      background: radial-gradient(circle at 20% 0%, rgba(20, 184, 166, 0.12), transparent 45%),
+                  radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.10), transparent 40%);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      color: #2DD4BF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      max-width: 820px;
+      margin-bottom: 16px;
+    }
+    .hero p.lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    /* Bento Impact Strip */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--cyan);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .kpi-card.teal { border-top-color: var(--teal); background: linear-gradient(180deg, rgba(20, 184, 166, 0.08), var(--card)); }
+    .kpi-card.rose { border-top-color: var(--rose); }
+    .kpi-card.amber { border-top-color: var(--amber); }
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .kpi-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .kpi-card.teal .kpi-value { color: #2DD4BF; }
+    .kpi-card.rose .kpi-value { color: #FB7185; }
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-header {
+      margin-bottom: 28px;
+    }
+    .section-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: 1.65rem;
+      margin-bottom: 8px;
+    }
+    .section-desc {
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 0.95rem;
+    }
+
+    /* Problem & Approach */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .panel h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel p, .panel li {
+      color: var(--subtle);
+      font-size: 0.92rem;
+    }
+    .panel ul {
+      list-style: none;
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .panel li::before {
+      content: "→ ";
+      color: var(--teal);
+      font-weight: 700;
+    }
+    .formula-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #0B1120;
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: var(--cyan);
+    }
+
+    /* Interactive Dashboard Showcase */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: #334155; }
+    .tab-btn.active {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: #2DD4BF;
+    }
+    .showcase-frame {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .showcase-img-wrap {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      background: #0B1120;
+    }
+    .showcase-img-wrap img {
+      width: 100%;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .showcase-img-wrap:hover img { transform: scale(1.01); }
+    .zoom-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: rgba(11, 17, 32, 0.85);
+      border: 1px solid var(--border);
+      color: var(--subtle);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .insights-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .insight-item {
+      background: #0F172A;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 0.86rem;
+      color: var(--subtle);
+    }
+    .insight-item strong { color: #2DD4BF; }
+
+    /* Strategic Findings */
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .finding-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .finding-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+    .pill-rose { background: var(--rose-soft); color: #FB7185; }
+    .pill-amber { background: rgba(245, 158, 11, 0.14); color: #FBBF24; }
+    .pill-teal { background: var(--teal-soft); color: #2DD4BF; }
+    .finding-card h3 { font-size: 1.05rem; margin-bottom: 10px; }
+    .finding-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Architecture */
+    .arch-flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .arch-node {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      position: relative;
+    }
+    .arch-step {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .arch-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+    .arch-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .tech-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tech-badge {
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--subtle);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-links a:hover { color: var(--teal); }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 8, 18, 0.92);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .bento-grid, .three-col, .insights-strip, .arch-flow { grid-template-columns: 1fr 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .bento-grid, .three-col, .insights-strip, .arch-flow { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>LOGIFLOW</span>
+        <span class="sub">• Fleet Control Tower</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#findings">Key Findings</a>
+        <a href="#architecture">Architecture</a>
+      </nav>
+      <a href="https://github.com/al-DataEngineer/logiflow-fleet-efficiency" target="_blank" rel="noopener" class="btn btn-outline">View GitHub Repo</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">End-to-End BI &amp; Logistics Analytics Case Study</div>
+        <h1>LogiFlow: Fleet Efficiency &amp; Cost Optimization Control Tower</h1>
+        <p class="lead">
+          Analyzing <strong>46,962 shipment logs</strong> across <strong>16 distribution hubs</strong> and <strong>150 courier partners</strong> (Jul–Dec 2026) using Python, DuckDB, and Power BI PBIP/TMDL to uncover cost leakage and quantify fleet reallocation savings.
+        </p>
+        <div class="hero-actions">
+          <a href="#dashboard" class="btn btn-primary">Explore Dashboard</a>
+          <a href="https://github.com/al-DataEngineer/logiflow-fleet-efficiency" target="_blank" rel="noopener" class="btn btn-outline">View Source Code</a>
+        </div>
+
+        <div class="bento-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Shipments Analyzed</div>
+            <div class="kpi-value">46,962</div>
+            <div class="kpi-sub">16 Hubs • 150 Courier Partners</div>
+          </div>
+          <div class="kpi-card rose">
+            <div class="kpi-label">Hub ECOD Gap</div>
+            <div class="kpi-value">63%</div>
+            <div class="kpi-sub">Surabaya Rp219K vs. Medan Rp357K</div>
+          </div>
+          <div class="kpi-card teal">
+            <div class="kpi-label">Actionable Savings</div>
+            <div class="kpi-value">Rp69.88M/mo</div>
+            <div class="kpi-sub">~Rp838M/yr • -4.3% Active Spend</div>
+          </div>
+          <div class="kpi-card amber">
+            <div class="kpi-label">Pareto Concentration</div>
+            <div class="kpi-value">98.4%</div>
+            <div class="kpi-sub">10 Active Targets = Rp68.79M/mo</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">01 / Business Context</div>
+          <h2 class="section-title">Business Problem &amp; Analytical Approach</h2>
+          <p class="section-desc">
+            Standard cost-per-shipment averages hide operational failures. A low nominal rate with poor SLA or high damage rates inflates the true cost of successful delivery.
+          </p>
+        </div>
+        <div class="two-col">
+          <div class="panel">
+            <h3>The Cost-to-Reliability Blind Spot</h3>
+            <p>
+              Across 16 regional hubs, monthly fleet spend reached <strong>Rp1.76bn</strong> (Rp1.64bn across active contracts), yet SLA performance diverged sharply from <strong>93.6%</strong> (Surabaya) down to <strong>75–77%</strong> (Makassar, Balikpapan, Medan).
+            </p>
+            <ul>
+              <li>Low-performing partners charged <strong>Rp344K/order</strong> at 67% SLA vs. top performers at <strong>Rp214K/order</strong> and 91.6% SLA.</li>
+              <li>Unmonitored regional spikes (e.g., Makassar Oct 2026) distorted national unit economics.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>ECOD &amp; Composite Scoring Engine</h3>
+            <p>
+              To align finance and operations, we introduced <strong>ECOD (Effective Cost per Order Delivered)</strong> and a normalized composite courier score (0–1) combining SLA, cost efficiency, and damage-free rate.
+            </p>
+            <div class="formula-box">
+              ECOD = Total Fleet Cost / (Total Shipments × SLA Rate)<br/>
+              Cutoff &lt; 0.62 → Priority / Phased Reallocation Review
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">02 / Power BI PBIP Showcase</div>
+          <h2 class="section-title">Interactive 3-Page Control Tower</h2>
+          <p class="section-desc">
+            Switch between the three executive views below. Click any dashboard preview to inspect it in fullscreen.
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="page1">01 Hub Efficiency Overview</button>
+          <button class="tab-btn" data-tab="page2">02 Courier Diagnostics</button>
+          <button class="tab-btn" data-tab="page3">03 Reallocation Simulation</button>
+        </div>
+
+        <div class="showcase-frame">
+          <div class="showcase-img-wrap" id="lightboxTrigger" title="Click to zoom fullscreen">
+            <img id="showcaseImg" src="assets/01_hub_efficiency_overview.jpg" alt="Hub Efficiency Overview Dashboard" />
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </div>
+          <div class="insights-strip" id="insightsStrip">
+            <div class="insight-item"><strong>63% ECOD Gap:</strong> Surabaya operates at Rp219K/order vs. Medan at Rp357K/order.</div>
+            <div class="insight-item"><strong>3 Critical Hubs:</strong> Balikpapan (0.53), Medan (0.49), and Makassar (0.47) fall below SLA targets.</div>
+            <div class="insight-item"><strong>Oct 2026 Anomaly:</strong> Makassar ECOD spiked to Rp542K/order with SLA dipping below 70%.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="findings">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">03 / Executive Insights</div>
+          <h2 class="section-title">Strategic Findings &amp; Business Recommendations</h2>
+        </div>
+        <div class="three-col">
+          <div class="finding-card">
+            <span class="finding-pill pill-rose">Hub-Level Leakage</span>
+            <h3>3 Hubs Drive Disproportionate Cost</h3>
+            <p>
+              8 hubs (50%) achieve High Efficiency and 5 (31.3%) run Normal Operations, while <strong>3 hubs (18.8% — Balikpapan, Medan, Makassar)</strong> require immediate SLA remediation, highlighted by Makassar's Rp542K/order spike in Oct 2026.
+            </p>
+          </div>
+          <div class="finding-card">
+            <span class="finding-pill pill-amber">Courier Quadrant</span>
+            <h3>Inverse Rate-to-Performance Mismatch</h3>
+            <p>
+              Across 150 partners (avg. score <strong>0.73</strong>), 38 Top Performers deliver 91.6% SLA at Rp214K/order, whereas 34 Low Performers (&lt; 0.62) cost <strong>Rp344K/order</strong> at just 67% SLA.
+            </p>
+          </div>
+          <div class="finding-card">
+            <span class="finding-pill pill-teal">Pareto Impact</span>
+            <h3>Rp69.88M/mo Actionable Savings</h3>
+            <p>
+              Out of 34 candidates (28 active; 14 Priority, 20 Phased), reallocating just the <strong>10 active Priority partners</strong> captures <strong>98.4% (Rp68.79M/mo)</strong> of actionable savings, cutting active spend from Rp1,635.0M to Rp1,565.2M (-4.3%).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">04 / Engineering &amp; Stack</div>
+          <h2 class="section-title">End-to-End Architecture &amp; Tech Stack</h2>
+        </div>
+        <div class="arch-flow">
+          <div class="arch-node">
+            <div class="arch-step">Step 01</div>
+            <div class="arch-title">Raw Shipment Logs</div>
+            <div class="arch-desc">46,962 simulated delivery records across 16 hubs &amp; 150 couriers.</div>
+          </div>
+          <div class="arch-node">
+            <div class="arch-step">Step 02</div>
+            <div class="arch-title">Python &amp; DuckDB ETL</div>
+            <div class="arch-desc">SQL aggregation, ECOD calculation, &amp; min-max composite scoring.</div>
+          </div>
+          <div class="arch-node">
+            <div class="arch-step">Step 03</div>
+            <div class="arch-title">4 Analytics Marts</div>
+            <div class="arch-desc">Hub overview, monthly trend, courier scoring, &amp; waterfall CSVs.</div>
+          </div>
+          <div class="arch-node">
+            <div class="arch-step">Step 04</div>
+            <div class="arch-title">PBIP / TMDL Model</div>
+            <div class="arch-desc">Star-schema relationships, calculated bins, &amp; 18 DAX measures.</div>
+          </div>
+          <div class="arch-node">
+            <div class="arch-step">Step 05</div>
+            <div class="arch-title">Control Tower UI</div>
+            <div class="arch-desc">3-page Midnight Slate PBIR dashboard with dynamic formatting.</div>
+          </div>
+        </div>
+        <div class="tech-badges">
+          <span class="tech-badge">Python</span>
+          <span class="tech-badge">DuckDB</span>
+          <span class="tech-badge">SQL</span>
+          <span class="tech-badge">Power BI</span>
+          <span class="tech-badge">PBIP / TMDL</span>
+          <span class="tech-badge">DAX</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Built by <strong>Ahmad Alimin</strong> • LogiFlow Fleet Efficiency Case Study</div>
+      <div class="footer-links">
+        <a href="https://github.com/al-DataEngineer/logiflow-fleet-efficiency" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="https://www.linkedin.com/in/ahmad-alimin" target="_blank" rel="noopener">LinkedIn Profile</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightboxModal">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close fullscreen">&times;</button>
+    <img id="lightboxImg" src="" alt="Dashboard Fullscreen Preview" />
+  </div>
+
+  <script>
+    const pages = {
+      page1: {
+        img: "assets/01_hub_efficiency_overview.jpg",
+        alt: "Hub Efficiency Overview Dashboard",
+        insights: [
+          "<strong>63% ECOD Gap:</strong> Surabaya operates at Rp219K/order vs. Medan at Rp357K/order.",
+          "<strong>3 Critical Hubs:</strong> Balikpapan (0.53), Medan (0.49), and Makassar (0.47) fall below SLA targets.",
+          "<strong>Oct 2026 Anomaly:</strong> Makassar ECOD spiked to Rp542K/order with SLA dipping below 70%."
+        ]
+      },
+      page2: {
+        img: "assets/02_courier_diagnostics.jpg",
+        alt: "Courier Performance Diagnostics Dashboard",
+        insights: [
+          "<strong>150 Partners Scored:</strong> 38 Top Performers (&ge; 0.85) vs. 34 Low Performers (&lt; 0.62 cutoff).",
+          "<strong>Rate vs. SLA Mismatch:</strong> Low performers average Rp344K/order at 67% SLA vs. Rp214K at 91.6% SLA.",
+          "<strong>Active vs. Terminated:</strong> Isolates 136 active contracts for realistic operational intervention."
+        ]
+      },
+      page3: {
+        img: "assets/03_reallocation_simulation.jpg",
+        alt: "Reallocation and Cost Simulation Dashboard",
+        insights: [
+          "<strong>Pareto Concentration:</strong> 10 active Priority targets drive 98.4% (Rp68.79M/mo) of actionable savings.",
+          "<strong>Active Spend Reduction:</strong> Monthly active fleet spend drops from Rp1,635.0M to Rp1,565.2M (-4.3%).",
+          "<strong>Total Potential:</strong> Rp97.57M/mo gross theoretical savings including historical terminated contracts."
+        ]
+      }
+    };
+
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const showcaseImg = document.getElementById("showcaseImg");
+    const insightsStrip = document.getElementById("insightsStrip");
+    const lightboxModal = document.getElementById("lightboxModal");
+    const lightboxImg = document.getElementById("lightboxImg");
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const data = pages[btn.dataset.tab];
+        showcaseImg.src = data.img;
+        showcaseImg.alt = data.alt;
+        insightsStrip.innerHTML = data.insights.map((t) => `<div class="insight-item">${t}</div>`).join("");
+      });
+    });
+
+    document.getElementById("lightboxTrigger").addEventListener("click", () => {
+      lightboxImg.src = showcaseImg.src;
+      lightboxModal.classList.add("open");
+    });
+    document.getElementById("lightboxClose").addEventListener("click", () => {
+      lightboxModal.classList.remove("open");
+    });
+    lightboxModal.addEventListener("click", (e) => {
+      if (e.target === lightboxModal) lightboxModal.classList.remove("open");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") lightboxModal.classList.remove("open");
+    });
+  </script>
+</body>
+</html>

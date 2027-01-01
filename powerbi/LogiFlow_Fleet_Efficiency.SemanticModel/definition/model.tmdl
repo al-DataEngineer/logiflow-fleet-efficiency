@@ -1,0 +1,26 @@
+model Model
+	culture: id-ID
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["mart_courier_scoring","mart_hub_monthly_trend","mart_hub_overview","mart_saving_waterfall","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table mart_courier_scoring
+ref table mart_hub_monthly_trend
+ref table DateTableTemplate_bf10d471-ea7f-4c3b-ac41-03d7bd3d1993
+ref table LocalDateTable_cce68423-6340-42c1-a0c1-a2d7bf861bce
+ref table LocalDateTable_564f6470-7a10-4849-a680-53ba9ff8b420
+ref table mart_hub_overview
+ref table mart_saving_waterfall
+ref table _Measures
+
+ref cultureInfo id-ID
+

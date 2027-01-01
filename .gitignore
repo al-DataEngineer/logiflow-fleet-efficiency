@@ -1,0 +1,20 @@
+# Python / Virtual Environments
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+
+# Power BI Backups, Binaries & Local Cache
+powerbi/_backup_pbip*/
+powerbi/*.pbix
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/SecurityBindings
+
+# OS & Temp Files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

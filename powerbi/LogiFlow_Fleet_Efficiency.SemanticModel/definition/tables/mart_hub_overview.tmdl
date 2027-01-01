@@ -1,0 +1,195 @@
+table mart_hub_overview
+	lineageTag: 64a37b34-e51a-41e7-a135-b8aaa6a08648
+
+	column hub_id
+		dataType: string
+		lineageTag: 696d267d-6f3c-43c1-a70a-b6e782c2af1e
+		summarizeBy: none
+		sourceColumn: hub_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column hub_name
+		dataType: string
+		lineageTag: 9fe88a9a-360b-4324-86ba-0a02d4a118c6
+		summarizeBy: none
+		sourceColumn: hub_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 2a927db1-ea5c-4ac1-9a55-9573484a068d
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_sla_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: bd0fa41a-c51b-4ea3-a69c-c518cac47153
+		summarizeBy: sum
+		sourceColumn: target_sla_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_capacity
+		dataType: int64
+		formatString: 0
+		lineageTag: c218540d-1926-4045-9afe-e3e675a5d17a
+		summarizeBy: sum
+		sourceColumn: monthly_capacity
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_shipments
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b86cf67-efe1-4058-8581-64098e296c48
+		summarizeBy: sum
+		sourceColumn: total_shipments
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_shipments
+		dataType: double
+		lineageTag: fc67d919-aad4-4b1e-950e-79792414e8ae
+		summarizeBy: sum
+		sourceColumn: monthly_shipments
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_cost_6m_idr
+		dataType: int64
+		formatString: 0
+		lineageTag: 9fb4a8f8-6442-488b-953e-0fe59b282ca0
+		summarizeBy: sum
+		sourceColumn: total_cost_6m_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_cost_idr
+		dataType: int64
+		formatString: 0
+		lineageTag: 4088faeb-345d-4da6-a41d-99019a8c45d5
+		summarizeBy: sum
+		sourceColumn: monthly_cost_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_cost_per_shipment_idr
+		dataType: int64
+		formatString: 0
+		lineageTag: 31cdcb8c-d0d2-402a-b311-250759f06c82
+		summarizeBy: sum
+		sourceColumn: avg_cost_per_shipment_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column ecod_idr
+		dataType: int64
+		formatString: 0
+		lineageTag: ef3c00fd-afa6-4950-986e-997f007faf76
+		summarizeBy: sum
+		sourceColumn: ecod_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_rate_pct
+		dataType: double
+		lineageTag: 750aafac-518b-460a-81c9-76688d48cdb2
+		summarizeBy: sum
+		sourceColumn: sla_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column damage_rate_pct
+		dataType: double
+		lineageTag: 6af423bf-0267-43f6-a01e-b63242073609
+		summarizeBy: sum
+		sourceColumn: damage_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_couriers
+		dataType: int64
+		formatString: 0
+		lineageTag: a8dd351c-59f1-47d4-85ae-f6ff61cbf5ed
+		summarizeBy: sum
+		sourceColumn: total_couriers
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_couriers
+		dataType: int64
+		formatString: 0
+		lineageTag: bede0fa3-1117-4003-ab4c-f16bdaac9ab4
+		summarizeBy: sum
+		sourceColumn: active_couriers
+
+		annotation SummarizationSetBy = Automatic
+
+	column reallocate_candidates
+		dataType: int64
+		formatString: 0
+		lineageTag: 29941be1-ec66-4ecc-a77d-0fe5c1ddf5b2
+		summarizeBy: sum
+		sourceColumn: reallocate_candidates
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_reallocate_candidates
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d67b9e7-6398-40e0-ab41-fb2309d3636d
+		summarizeBy: sum
+		sourceColumn: active_reallocate_candidates
+
+		annotation SummarizationSetBy = Automatic
+
+	column hub_efficiency_score
+		dataType: double
+		lineageTag: f9da6048-a627-4ccd-8aa7-e58090d77c47
+		summarizeBy: sum
+		sourceColumn: hub_efficiency_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column hub_actionable_saving_idr
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a07ae84-6100-4014-8f35-e0a562584f86
+		summarizeBy: sum
+		sourceColumn: hub_actionable_saving_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column hub_status
+		dataType: string
+		lineageTag: 15c2a4b3-b4f7-4655-a6d2-6ce782389fef
+		summarizeBy: none
+		sourceColumn: hub_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition mart_hub_overview = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\PROJECT_DATA_SCIENCE\Project13_logiflow-fleet-efficiency\data\powerbi_export\mart_hub_overview.csv"),[Delimiter=",", Columns=20, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"hub_id", type text}, {"hub_name", type text}, {"region", type text}, {"target_sla_pct", Int64.Type}, {"monthly_capacity", Int64.Type}, {"total_shipments", Int64.Type}, {"monthly_shipments", type number}, {"total_cost_6m_idr", Int64.Type}, {"monthly_cost_idr", Int64.Type}, {"avg_cost_per_shipment_idr", Int64.Type}, {"ecod_idr", Int64.Type}, {"sla_rate_pct", type number}, {"damage_rate_pct", type number}, {"total_couriers", Int64.Type}, {"active_couriers", Int64.Type}, {"reallocate_candidates", Int64.Type}, {"active_reallocate_candidates", Int64.Type}, {"hub_efficiency_score", type number}, {"hub_actionable_saving_idr", Int64.Type}, {"hub_status", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

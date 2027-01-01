@@ -1,0 +1,114 @@
+table _Measures
+	lineageTag: cc710c9b-56ee-4c87-9b54-5775bc9536ca
+
+	measure 'Total Hubs' = COUNTROWS(mart_hub_overview)
+		formatString: 0
+		lineageTag: 03921446-97c0-49e4-9746-40caadc7fb55
+
+	measure 'Monthly Fleet Cost' = SUM(mart_hub_overview[monthly_cost_idr])
+		formatString: "Rp"#,0;-"Rp"#,0;"Rp"#,0
+		lineageTag: a91be753-229f-488a-a50e-056aad02753b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-ID"}
+
+	measure 'Avg. ECOD' =
+			
+			DIVIDE (
+			    SUM(mart_hub_overview[total_cost_6m_idr]),
+			    SUMX(
+			        mart_hub_overview,
+			        mart_hub_overview[total_shipments] * (mart_hub_overview[sla_rate_pct] / 100)
+			    )
+			)
+		formatString: "Rp"#,0.00;-"Rp"#,0.00;"Rp"#,0.00
+		lineageTag: 4a2b33c3-e02b-457a-87ba-44136d5644cb
+
+		annotation PBI_FormatHint = {"currencyCulture":"id-ID"}
+
+	measure 'Avg. SLA Rate' =
+			
+			DIVIDE(
+			    SUMX(mart_hub_overview, mart_hub_overview[sla_rate_pct] * mart_hub_overview[total_shipments]),
+			    SUM(mart_hub_overview[total_shipments])
+			) / 100
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ebe06554-7680-49b0-be82-6e6b80877c88
+
+	measure 'Critical Hubs' =
+			
+			CALCULATE(
+			    COUNTROWS(mart_hub_overview),
+			    mart_hub_overview[hub_status] = "Needs Review"
+			)
+		formatString: 0
+		lineageTag: 16cdf380-7b31-4096-8a9e-caab9788861c
+
+	measure 'Hub Status Color' =
+			
+			SWITCH(
+			    SELECTEDVALUE(mart_hub_overview[hub_status]),
+			    "High Efficiency", "#14B8A6",
+			    "Needs Review", "#F43F5E",
+			    "#64748B"
+			)
+		lineageTag: ee7a4745-b767-4437-a9cb-451e08ae3079
+
+	measure 'Total Couriers' = COUNTROWS(mart_courier_scoring)
+		formatString: #,0
+		lineageTag: 2b3c4d5e-6f7a-4890-9bcd-ef0123456701
+
+	measure 'Avg. Composite Score' = AVERAGE(mart_courier_scoring[final_score])
+		formatString: 0.00
+		lineageTag: 2b3c4d5e-6f7a-4890-9bcd-ef0123456702
+
+	measure 'Top Performers' = CALCULATE(COUNTROWS(mart_courier_scoring), mart_courier_scoring[performance_tier] = "High Performer")
+		formatString: #,0
+		lineageTag: 2b3c4d5e-6f7a-4890-9bcd-ef0123456703
+
+	measure 'Low Performers' = CALCULATE(COUNTROWS(mart_courier_scoring), mart_courier_scoring[performance_tier] = "Low Performer")
+		formatString: #,0
+		lineageTag: 2b3c4d5e-6f7a-4890-9bcd-ef0123456704
+
+	measure 'National Avg. Cost' = AVERAGE(mart_courier_scoring[overall_avg_cost_idr])
+		formatString: "Rp"#,0;-"Rp"#,0;"Rp"#,0
+		lineageTag: 2b3c4d5e-6f7a-4890-9bcd-ef0123456705
+
+	measure 'Reallocation Candidates' = CALCULATE(COUNTROWS(mart_courier_scoring), mart_courier_scoring[reallocation_decision] <> "Retained")
+		formatString: #,0
+		lineageTag: 2b3c4d5e-6f7a-4890-9bcd-ef0123456706
+
+	measure 'Priority Active Targets' = CALCULATE(COUNTROWS(mart_courier_scoring), mart_courier_scoring[reallocation_decision] = "Priority Reallocation", mart_courier_scoring[contract_status] = "Active")
+		formatString: #,0
+		lineageTag: 2b3c4d5e-6f7a-4890-9bcd-ef0123456707
+
+	measure 'Actionable Monthly Savings' = SUM(mart_courier_scoring[actionable_saving_idr])
+		formatString: "Rp"#,0;-"Rp"#,0;"Rp"#,0
+		lineageTag: 2b3c4d5e-6f7a-4890-9bcd-ef0123456708
+
+	measure 'Total Potential Savings / Mo' = SUM(mart_courier_scoring[total_potential_saving_idr])
+		formatString: "Rp"#,0;-"Rp"#,0;"Rp"#,0
+		lineageTag: 2b3c4d5e-6f7a-4890-9bcd-ef0123456709
+
+	measure 'Retained Avg.' = CALCULATE(AVERAGE(mart_courier_scoring[final_score]), mart_courier_scoring[reallocation_decision] = "Retained", mart_courier_scoring[contract_status] = "Active")
+		formatString: 0.00
+		lineageTag: 2b3c4d5e-6f7a-4890-9bcd-ef0123456710
+
+	measure 'Candidate Avg.' = CALCULATE(AVERAGE(mart_courier_scoring[final_score]), mart_courier_scoring[reallocation_decision] <> "Retained", mart_courier_scoring[contract_status] = "Active")
+		formatString: 0.00
+		lineageTag: 2b3c4d5e-6f7a-4890-9bcd-ef0123456711
+
+	measure 'Score Bin Color' = IF(MAX(mart_courier_scoring[final_score]) < 0.62, "#F43F5E", IF(MIN(mart_courier_scoring[final_score]) >= 0.85, "#14B8A6", "#38BDF8"))
+		lineageTag: 2b3c4d5e-6f7a-4890-9bcd-ef0123456712
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
